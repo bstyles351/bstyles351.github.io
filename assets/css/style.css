@@ -676,6 +676,265 @@ small {
   margin-bottom: 14px;
 }
 
+/* Materialize uppercases links inside a card title, which mangles chemical
+   formulae like NiO. Wrap those in .keep-case to render them as written. */
+.keep-case {
+  text-transform: none !important;
+}
+
+/* Same button treatment as the homepage cards, for links on a project page. */
+.project-page a.learn-more {
+  color: #fff;
+  background-color: #546e7a;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 14px;
+  border-radius: 4px;
+  padding: 10px 22px;
+  display: inline-block;
+  transition: 0.25s all;
+}
+
+.project-page a.learn-more:hover {
+  background-color: #37474f;
+  color: #fff;
+}
+
+/* Equation block — same frame as inline-figure, but the maths stays live text
+   so it renders crisply at any size instead of being a flattened image. */
+.project-page .equation-figure {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #f4e9da;
+  border: 2px solid #943904;
+  border-radius: 4px;
+  padding: 22px 18px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Deep blue-grey picks up the Learn More accent — a cool note against the warm
+   tan panel, so the maths reads as its own element rather than body copy.
+   Wraps between terms rather than scrolling off the right edge. */
+.project-page .equation-figure .equation {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 22px;
+  line-height: 2;
+  color: #37474f;
+}
+
+.project-page .equation-figure .equation i {
+  font-style: italic;
+}
+
+.project-page .equation-figure .equation b {
+  font-weight: 700;
+}
+
+/* label sits above the equation */
+.project-page .equation-figure figcaption {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #943904;
+  white-space: normal;
+}
+
+@media (max-width: 700px) {
+  .project-page .equation-figure .equation {
+    font-size: 17px;
+  }
+}
+
+/* Phase-grouped process flow — same frame as the figures, with each cycle as
+   a card and the original step numbers preserved. */
+/* Cycle-comparison matrix. Each cycle gets its own hue so the columns read
+   apart at a glance, and the rows where the cycles actually diverge (prep
+   chemistry, primer, alignment, etch) are flagged rather than blending in. */
+.project-page .process-figure {
+  margin: 30px auto;
+  background: #fbf8f3;
+  border: 2px solid #943904;
+  border-radius: 4px;
+  padding: 20px 18px;
+  text-align: left;
+}
+
+.project-page .process-figure > figcaption {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #943904;
+  text-align: center;
+}
+
+.project-page .matrix-wrap {
+  overflow-x: auto;
+}
+
+.project-page .process-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 620px;
+}
+
+.project-page .process-matrix th,
+.project-page .process-matrix td {
+  padding: 8px 11px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid #ece2d3;
+}
+
+.project-page .process-matrix thead th {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #fff;
+  border-bottom: 0;
+  line-height: 1.3;
+}
+
+.project-page .process-matrix thead th span {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+
+.project-page .process-matrix thead .op-col {
+  background: #6b5542;
+  border-radius: 3px 0 0 0;
+}
+
+.project-page .process-matrix thead .h1 { background: #a8410a; }
+.project-page .process-matrix thead .h2 { background: #16685a; }
+.project-page .process-matrix thead .h3c { background: #9c6410; border-radius: 0 3px 0 0; }
+
+.project-page .process-matrix tbody th {
+  font-weight: 700;
+  font-size: 13px;
+  color: #6b5542;
+  background: #f3ede3;
+  white-space: nowrap;
+}
+
+.project-page .process-matrix td.c1 { background: #fdf0e7; }
+.project-page .process-matrix td.c2 { background: #e8f3f0; }
+.project-page .process-matrix td.c3 { background: #fdf3e0; }
+
+/* rows where the three cycles genuinely differ */
+.project-page .process-matrix tr.differs th,
+.project-page .process-matrix tr.differs td {
+  border-bottom: 1px solid #d9c6ae;
+}
+
+.project-page .process-matrix tr.differs th {
+  box-shadow: inset 3px 0 0 #943904;
+  color: #943904;
+}
+
+.project-page .process-matrix .s {
+  display: block;
+}
+
+.project-page .process-matrix .s + .s {
+  margin-top: 5px;
+}
+
+.project-page .process-matrix .n {
+  display: inline-block;
+  min-width: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #9d8a70;
+}
+
+.project-page .process-matrix .p {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #7a6a56;
+  margin-left: 20px;
+}
+
+.project-page .process-matrix td.empty {
+  color: #bbaa93;
+}
+
+/* Swipeable slide viewer. Hidden until the script finds slide images, so the
+   section degrades to a plain message rather than a broken frame. */
+.slide-viewer .slide-stage,
+.slide-viewer .slide-controls {
+  display: none;
+}
+
+.slide-viewer.is-ready .slide-stage,
+.slide-viewer.is-ready .slide-controls {
+  display: block;
+}
+
+.slide-viewer.is-ready .slide-empty {
+  display: none;
+}
+
+.slide-viewer .slide-stage {
+  max-width: 900px;
+  margin: 20px auto 0;
+  background: #f4e9da;
+  border: 2px solid #943904;
+  border-radius: 4px;
+  padding: 12px;
+  touch-action: pan-y;
+}
+
+.slide-viewer .slide-stage img {
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.slide-viewer .slide-controls {
+  max-width: 900px;
+  margin: 14px auto 0;
+  text-align: center;
+}
+
+.slide-viewer .slide-controls button {
+  background: #546e7a;
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: 0.25s all;
+}
+
+.slide-viewer .slide-controls button:hover {
+  background: #37474f;
+}
+
+.slide-viewer .slide-counter {
+  display: inline-block;
+  min-width: 90px;
+  color: #666;
+  font-size: 15px;
+}
+
 /* Project cards linking to detail pages */
 
 /* Cards size to their content so the button sits just under the title.

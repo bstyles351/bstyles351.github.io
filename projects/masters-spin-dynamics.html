@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width initial-scale=1" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png" />
+  <title>Spin Dynamics in NiO | Bobby Styles</title>
+  <meta name="description" content="Master's research investigating the role of static magnetic fields on optical and spin excitations in NiO using time-dependent ab initio GW." />
+</head>
+
+<body class="project-page">
+  <div class="project-container">
+    <a href="/index.html#projects" class="back-link">Back to Projects</a>
+
+    <h1>Investigating the Role of Static Magnetic Fields on Optical and Spin Excitations</h1>
+    <p class="project-tagline">Master's research on antiferromagnetic spin dynamics in NiO with time-dependent ab
+      initio GW (TD-aGW).</p>
+    <p class="project-meta"><b>Tools:</b> Python, Fortran, Bash scripting, DFT, GW-BSE, TD-aGW</p>
+
+    <section class="project-section">
+      <h2>Core Problem</h2>
+      <ul>
+        <li>This project sought to further extend the research done in the Sharifzadeh, which established a methodology for exploring time dependent responses, and adding in static electric and magnetic fields.
+        We used density function theory (DFT), time dependent many body pertubation theory (td-mbpt), and the GW-Bethe Sapier equation (GW-BSE) all within Quantum Espresso.</li>
+      </ul>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/nio-magnetization-dynamics.png" alt="NiO magnetization dynamics, real magnetization deviation over time for Sx, Sy and Sz" />
+      </figure>
+
+      <ul>
+        <li>NiO was chosen because it is a charge-transfer insulator with a well documented geometry. Studying the field strength allows us to explore the transition from the linear to non-linear regime, and
+        the direction can select which magnon modes are excited. These materials are of interest due to their applications in opto-spintronics, quantum technology, and magneto-optical devices. Antiferromagnets are
+        both fast and with no net magnetization there is a built-in filter.</li>
+      </ul>
+
+    </section>
+
+    <section class="project-section">
+      <h2>Technical Contributions</h2>
+      <ul>
+        <li>My biggest contribution to this work was suggesting a plot in phase-space which resulted in fascinating plots showing strong hysteresis in our system.</li>
+        <li>To begin this project, first the data needed to be extracted from the full Greene's Function in Fortran. From there the spin operators were constructed, broadening was applied, and a Fast Fourier Transform was preformed to yield our susceptibility.</li>
+        <li>I wrote Bash tooling to submit, monitor, and collect batch jobs on BU's Shared Computing Cluster (SCC),
+          which let the kick, E-field, and B-field sweeps run as a queued batch rather than one run at a time.</li>
+      </ul>
+
+      <figure class="equation-figure">
+        <figcaption>Hamiltonian</figcaption>
+        <div class="equation">
+          <i>i</i>&#8463; &part;<sub><i>t</i></sub><i>&rho;</i><sub><i>nm</i>,<b>k</b></sub>(<i>t</i>) =
+          [ <i>H</i><sup>0</sup><sub><b>k</b></sub>
+          + <i>&Sigma;</i><sup>GW</sup><sub><b>k</b></sub>
+          + <i>&delta;&Sigma;</i><sub><b>k</b></sub>(<i>t</i>)
+          + <i>e</i> <b>E</b>(<i>t</i>)&middot;<b>r</b>
+          + <i>&mu;</i><sub>B</sub> <b>B</b>(<i>t</i>)&middot;(<b>L</b><sub><b>k</b></sub> + <b>S</b><sub><b>k</b></sub>)
+          &minus; (<i>&theta;</i>/2) <b>n&#770;</b>&middot;(<b>S</b><sub><b>k</b></sub> + <b>L</b><sub><b>k</b></sub>)
+          <i>&delta;</i>(<i>t</i> &minus; <i>t</i><sub>0</sub>) , <i>&rho;</i><sub><b>k</b></sub>(<i>t</i>) ]
+        </div>
+      </figure>
+
+    </section>
+
+    <section class="project-section">
+      <h2>Presentation</h2>
+      <p class="placeholder">For more detail please watch the below recording from my presentation for the Masters Committee.</p>
+
+      <figure class="inline-figure">
+        <iframe src="https://www.youtube.com/embed/nouCbze3H7k" title="Recording of Presentation" allowfullscreen></iframe>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Results</h2>
+      <p>We first took careful time and consideration in validating our methodology and approach. With the confidence from validation and testing we foun
+      strong time delay dynamics, tunable hysteresis, and zeeman + orbital spliting. The Masters Comitee noted that they were very impressed with my presentation
+      and my professor said that this would have been sufficient for a thesis.</p>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/nio-phase-space-precession.png" alt="3D phase-space trajectory showing clean precession after the kick" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/nio-zeeman-splitting.png" alt="Transverse spin susceptibility spectra across field strengths, showing Zeeman splitting at the magnon, 1.85 eV and 2.33 eV peaks" />
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Full Presentation</h2>
+
+      <div class="slide-viewer" data-slides="/assets/projects/nio-slides/Slide{n}.png" data-max="80">
+        <p class="slide-empty placeholder">[Slides not found. Export them from PowerPoint as PNG into
+          assets/projects/nio-slides/ named Slide1.png, Slide2.png, and so on.]</p>
+        <div class="slide-stage">
+          <img alt="Presentation slide" />
+        </div>
+        <div class="slide-controls">
+          <button type="button" class="slide-prev" aria-label="Previous slide">Prev</button>
+          <span class="slide-counter" aria-live="polite"></span>
+          <button type="button" class="slide-next" aria-label="Next slide">Next</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var v = document.querySelector('.slide-viewer');
+      if (!v) return;
+      var tpl = v.dataset.slides, max = +v.dataset.max || 80;
+      var img = v.querySelector('.slide-stage img');
+      var stage = v.querySelector('.slide-stage');
+      var counter = v.querySelector('.slide-counter');
+      var slides = [], i = 0;
+
+      function url(n) { return tpl.replace('{n}', n); }
+      function probe(n) {
+        return new Promise(function (res) {
+          var im = new Image();
+          im.onload = function () { res(true); };
+          im.onerror = function () { res(false); };
+          im.src = url(n);
+        });
+      }
+
+      function show(k) {
+        if (!slides.length) return;
+        i = (k + slides.length) % slides.length;
+        img.src = slides[i];
+        counter.textContent = (i + 1) + ' / ' + slides.length;
+      }
+
+      (async function () {
+        for (var n = 1; n <= max; n++) {
+          if (await probe(n)) slides.push(url(n)); else break;
+        }
+        if (!slides.length) return;
+        v.classList.add('is-ready');
+        show(0);
+        // preload the rest so paging is instant
+        slides.forEach(function (s) { new Image().src = s; });
+      })();
+
+      v.querySelector('.slide-prev').addEventListener('click', function () { show(i - 1); });
+      v.querySelector('.slide-next').addEventListener('click', function () { show(i + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (!slides.length) return;
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+
+      var x0 = null;
+      stage.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        x0 = null;
+      }, { passive: true });
+
+      // click-drag for mouse users
+      var mx = null;
+      stage.addEventListener('mousedown', function (e) { mx = e.clientX; });
+      window.addEventListener('mouseup', function (e) {
+        if (mx === null) return;
+        var dx = e.clientX - mx;
+        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        mx = null;
+      });
+    })();
+  </script>
+</body>
+
+</html>

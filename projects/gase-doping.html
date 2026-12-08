@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width initial-scale=1" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png" />
+  <title>Magnetic Effects of Doping on GaSe | Bobby Styles</title>
+  <meta name="description" content="A DFT study of Mn doping and gallium vacancies in monolayer GaSe, using Quantum ESPRESSO with PBE+U." />
+</head>
+
+<body class="project-page">
+  <div class="project-container">
+    <a href="/index.html#projects" class="back-link">Back to Projects</a>
+
+    <h1>Magnetic Effects of Doping on GaSe</h1>
+    <p class="project-tagline">A DFT study of Mn doping and gallium vacancies in monolayer gallium selenide.</p>
+    <p class="project-meta"><b>Tools:</b> Quantum ESPRESSO, Python, DFT (PBE+U), Bash scripting</p>
+
+    <section class="project-section">
+      <h2>Core Problem</h2>
+      <p>This class project sought to give students the opportunity to learn DFT and explore a scientific question of their choosing.</p>
+      <p>We chose to explore the magnetic effects of doping and vacancies in GaSe. </p>
+    </section>
+
+    <section class="project-section">
+      <h2>Technical Contributions</h2>
+      <ul>
+        <li>In Quantum Espresso we used norm-conserving pseudopotentials with semicore electrons and PBE+U.</li>
+        <li>I ran tests ranging from 50 to 100 Ry to find convergence of 0.77 mRy/atom at 80 Ry. Similarly, I tested the
+          k-mesh from 3×3×1–18×18×1 at 80 Ry, finding convergence at 6x6x1 then electing to use 2×2×1 since it unfolds nicely to 6x6x1.</li>
+        <li>I did a run for the undoped reference and all the runs for the various Mn doped structures we explored.</li>
+      </ul>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-bands-1mn.png" alt="Spin-resolved band structure of the Mn-doped GaSe monolayer, single Mn" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-spin-density-1mn.png" alt="Spin density around the single Mn dopant" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-magnetization-1mn.png" alt="Where the magnetization sits for the single Mn dopant" />
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Design Choices</h2>
+      <p>I chose to use PBE+U because this one functional covered all three atoms allowing us to compare directly to the paper
+        we were trying to reproduce. We decided to use the same U value found in the paper and due to time constraints was not thoroughly tested.
+      All calculations were collinear so we were also not able to explore spin-orbit coupling which would have been a strong extension.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Results</h2>
+      <p>We found a magnetic moment of 4.00 μB, that antiferromagnetism was preferred by 37.0 meV,
+        an undoped band gap of 1.96 eV, a spin-up gap of 0.55 eV and 1.95 eV for spin-down with one Mn atom. With two atoms we saw
+      in the FM configuration the spin-up gap decrease to 0.26 eV while the spin-down gap remained up at 1.99 eV, and in the AFM
+      configuration we saw a gap of 0.45 eV for both channels.</p>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-bands-2mn-fm.png" alt="Spin-resolved band structure, two Mn, ferromagnetic ordering" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-bands-2mn-afm.png" alt="Spin-resolved band structure, two Mn, antiferromagnetic ordering" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-magnetization-2mn-fm.png" alt="Magnetization per site for two Mn in ferromagnetic ordering" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-magnetization-2mn-afm.png" alt="Magnetization per site for two Mn in antiferromagnetic ordering" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-spin-density.png" alt="Spin density of the two-Mn antiferromagnetic ground state, showing opposite spin lobes on Mn1 and Mn2" />
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Full Presentation</h2>
+      <p class="placeholder">[Add: the full presentation as a PDF once it's finished.]</p>
+    </section>
+  </div>
+</body>
+
+</html>
