@@ -1130,10 +1130,13 @@ body.project-page {
   font-weight: 700;
 }
 
-/* Capped and centred so a full-width section doesn't blow photos up past
-   the height of the viewport on a wide screen. */
+/* Capped on BOTH axes. Width alone isn't enough: a 3:4 portrait at 900px wide
+   renders ~1200px tall, past the fold. The height cap reins those in while
+   wide schematics (aspect >= ~1.55) still fill the width. fit-content keeps
+   the frame hugging the image instead of leaving dead padding beside it. */
 .project-page figure.inline-figure {
-  max-width: 900px;
+  width: fit-content;
+  max-width: min(900px, 100%);
   margin: 30px auto;
   background: #f4e9da;
   border: 2px solid #943904;
@@ -1141,16 +1144,22 @@ body.project-page {
   padding: 12px;
 }
 
-.project-page figure.inline-figure img,
-.project-page figure.inline-figure iframe {
-  width: 100%;
-  border-radius: 2px;
+.project-page figure.inline-figure img {
   display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+  border-radius: 2px;
 }
 
+/* an explicit width, since the fit-content frame can't resolve width:100% */
 .project-page figure.inline-figure iframe {
+  display: block;
+  width: 820px;
+  max-width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
+  border-radius: 2px;
 }
 
 .project-page .placeholder {

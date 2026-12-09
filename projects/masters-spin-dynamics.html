@@ -20,22 +20,35 @@
     <p class="project-meta"><b>Tools:</b> Python, Fortran, Bash scripting, DFT, GW-BSE, TD-aGW</p>
 
     <section class="project-section">
+      <h2>Full Slides</h2>
+
+      <div class="slide-viewer" data-slides="/assets/projects/nio-slides/Slide{n}.jpeg" data-count="17">
+        <p class="slide-empty placeholder">[Slides not found. Export them from PowerPoint as PNG into
+          assets/projects/nio-slides/ named Slide1.png, Slide2.png, and so on.]</p>
+        <div class="slide-stage">
+          <img alt="Presentation slide" />
+        </div>
+        <div class="slide-controls">
+          <button type="button" class="slide-prev" aria-label="Previous slide">Prev</button>
+          <span class="slide-counter" aria-live="polite"></span>
+          <button type="button" class="slide-next" aria-label="Next slide">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
       <h2>Core Problem</h2>
       <ul>
         <li>This project sought to further extend the research done in the Sharifzadeh, which established a methodology for exploring time dependent responses, and adding in static electric and magnetic fields.
         We used density function theory (DFT), time dependent many body pertubation theory (td-mbpt), and the GW-Bethe Sapier equation (GW-BSE) all within Quantum Espresso.</li>
-      </ul>
-
-      <figure class="inline-figure">
-        <img src="/assets/projects/nio-magnetization-dynamics.png" alt="NiO magnetization dynamics, real magnetization deviation over time for Sx, Sy and Sz" />
-      </figure>
-
-      <ul>
         <li>NiO was chosen because it is a charge-transfer insulator with a well documented geometry. Studying the field strength allows us to explore the transition from the linear to non-linear regime, and
         the direction can select which magnon modes are excited. These materials are of interest due to their applications in opto-spintronics, quantum technology, and magneto-optical devices. Antiferromagnets are
         both fast and with no net magnetization there is a built-in filter.</li>
       </ul>
 
+        <figure class="inline-figure">
+          <img src="/assets/projects/nio-magnetization-dynamics.png" alt="NiO magnetization dynamics, real magnetization deviation over time for Sx, Sy and Sz" />
+        </figure>
     </section>
 
     <section class="project-section">
@@ -65,7 +78,7 @@
 
     <section class="project-section">
       <h2>Presentation</h2>
-      <p class="placeholder">For more detail please watch the below recording from my presentation for the Masters Committee.</p>
+      <p>For more detail please watch the below recording from my presentation for the Masters Committee.</p>
 
       <figure class="inline-figure">
         <iframe src="https://www.youtube.com/embed/nouCbze3H7k" title="Recording of Presentation" allowfullscreen></iframe>
@@ -86,89 +99,69 @@
         <img src="/assets/projects/nio-zeeman-splitting.png" alt="Transverse spin susceptibility spectra across field strengths, showing Zeeman splitting at the magnon, 1.85 eV and 2.33 eV peaks" />
       </figure>
     </section>
-
-    <section class="project-section">
-      <h2>Full Presentation</h2>
-
-      <div class="slide-viewer" data-slides="/assets/projects/nio-slides/Slide{n}.png" data-max="80">
-        <p class="slide-empty placeholder">[Slides not found. Export them from PowerPoint as PNG into
-          assets/projects/nio-slides/ named Slide1.png, Slide2.png, and so on.]</p>
-        <div class="slide-stage">
-          <img alt="Presentation slide" />
-        </div>
-        <div class="slide-controls">
-          <button type="button" class="slide-prev" aria-label="Previous slide">Prev</button>
-          <span class="slide-counter" aria-live="polite"></span>
-          <button type="button" class="slide-next" aria-label="Next slide">Next</button>
-        </div>
-      </div>
-    </section>
   </div>
 
   <script>
     (function () {
-      var v = document.querySelector('.slide-viewer');
-      if (!v) return;
-      var tpl = v.dataset.slides, max = +v.dataset.max || 80;
-      var img = v.querySelector('.slide-stage img');
-      var stage = v.querySelector('.slide-stage');
-      var counter = v.querySelector('.slide-counter');
-      var slides = [], i = 0;
+      document.querySelectorAll('.slide-viewer').forEach(function (v) {
+        var tpl = v.dataset.slides;
+        var count = +v.dataset.count || 0;
+        if (!count) return;
 
-      function url(n) { return tpl.replace('{n}', n); }
-      function probe(n) {
-        return new Promise(function (res) {
-          var im = new Image();
-          im.onload = function () { res(true); };
-          im.onerror = function () { res(false); };
-          im.src = url(n);
-        });
-      }
+        var stage = v.querySelector('.slide-stage');
+        var img = v.querySelector('.slide-stage img');
+        var counter = v.querySelector('.slide-counter');
+        var i = 0, seen = {};
 
-      function show(k) {
-        if (!slides.length) return;
-        i = (k + slides.length) % slides.length;
-        img.src = slides[i];
-        counter.textContent = (i + 1) + ' / ' + slides.length;
-      }
+        function url(n) { return tpl.replace('{n}', n); }
 
-      (async function () {
-        for (var n = 1; n <= max; n++) {
-          if (await probe(n)) slides.push(url(n)); else break;
+        // warm a slide in the browser cache, once each
+        function prefetch(n) {
+          if (n < 1 || n > count || seen[n]) return;
+          seen[n] = true;
+          new Image().src = url(n);
         }
-        if (!slides.length) return;
-        v.classList.add('is-ready');
+
+        function show(k) {
+          i = (k + count) % count;
+          var n = i + 1;
+          seen[n] = true;
+          img.src = url(n);
+          counter.textContent = n + ' / ' + count;
+          // only the neighbours, so paging feels instant without pulling the whole deck
+          prefetch(n + 1);
+          prefetch(n - 1);
+        }
+
+        img.addEventListener('load', function () { v.classList.add('is-ready'); }, { once: true });
         show(0);
-        // preload the rest so paging is instant
-        slides.forEach(function (s) { new Image().src = s; });
-      })();
 
-      v.querySelector('.slide-prev').addEventListener('click', function () { show(i - 1); });
-      v.querySelector('.slide-next').addEventListener('click', function () { show(i + 1); });
+        v.querySelector('.slide-prev').addEventListener('click', function () { show(i - 1); });
+        v.querySelector('.slide-next').addEventListener('click', function () { show(i + 1); });
 
-      document.addEventListener('keydown', function (e) {
-        if (!slides.length) return;
-        if (e.key === 'ArrowLeft') show(i - 1);
-        if (e.key === 'ArrowRight') show(i + 1);
-      });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') show(i - 1);
+          if (e.key === 'ArrowRight') show(i + 1);
+        });
 
-      var x0 = null;
-      stage.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
-      stage.addEventListener('touchend', function (e) {
-        if (x0 === null) return;
-        var dx = e.changedTouches[0].clientX - x0;
-        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
-        x0 = null;
-      }, { passive: true });
+        var x0 = null;
+        stage.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+          x0 = null;
+        }, { passive: true });
 
-      // click-drag for mouse users
-      var mx = null;
-      stage.addEventListener('mousedown', function (e) { mx = e.clientX; });
-      window.addEventListener('mouseup', function (e) {
-        if (mx === null) return;
-        var dx = e.clientX - mx;
-        if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
-        mx = null;
+        // click-drag for mouse users
+        var mx = null;
+        stage.addEventListener('mousedown', function (e) { mx = e.clientX; });
+        window.addEventListener('mouseup', function (e) {
+          if (mx === null) return;
+          var dx = e.clientX - mx;
+          if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+          mx = null;
+        });
       });
     })();
   </script>

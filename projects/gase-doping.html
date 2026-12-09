@@ -25,6 +25,24 @@
     </section>
 
     <section class="project-section">
+      <h2>Full Presentation</h2>
+      <div class="slide-viewer" data-slides="/assets/projects/gase-slides/Slide{n}.jpeg" data-count="27">
+        <p class="slide-empty placeholder">[Slides not found. Export them from PowerPoint as PNG into
+          assets/projects/gase-slides/ named Slide1, Slide2, and so on.]</p>
+        <div class="slide-stage">
+          <img alt="Presentation slide" />
+        </div>
+        <div class="slide-controls">
+          <button type="button" class="slide-prev" aria-label="Previous slide">Prev</button>
+          <span class="slide-counter" aria-live="polite"></span>
+          <button type="button" class="slide-next" aria-label="Next slide">Next</button>
+        </div>
+      </div>
+
+      <p class="placeholder">[Add: the project write-up, once it's ready to share.]</p>
+    </section>
+
+    <section class="project-section">
       <h2>Technical Contributions</h2>
       <ul>
         <li>In Quantum Espresso we used norm-conserving pseudopotentials with semicore electrons and PBE+U.</li>
@@ -33,17 +51,6 @@
         <li>I did a run for the undoped reference and all the runs for the various Mn doped structures we explored.</li>
       </ul>
 
-      <figure class="inline-figure">
-        <img src="/assets/projects/gase-bands-1mn.png" alt="Spin-resolved band structure of the Mn-doped GaSe monolayer, single Mn" />
-      </figure>
-
-      <figure class="inline-figure">
-        <img src="/assets/projects/gase-spin-density-1mn.png" alt="Spin density around the single Mn dopant" />
-      </figure>
-
-      <figure class="inline-figure">
-        <img src="/assets/projects/gase-magnetization-1mn.png" alt="Where the magnetization sits for the single Mn dopant" />
-      </figure>
     </section>
 
     <section class="project-section">
@@ -59,6 +66,18 @@
         an undoped band gap of 1.96 eV, a spin-up gap of 0.55 eV and 1.95 eV for spin-down with one Mn atom. With two atoms we saw
       in the FM configuration the spin-up gap decrease to 0.26 eV while the spin-down gap remained up at 1.99 eV, and in the AFM
       configuration we saw a gap of 0.45 eV for both channels.</p>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-bands-1mn.png" alt="Spin-resolved band structure of the Mn-doped GaSe monolayer, single Mn" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-spin-density-1mn.png" alt="Spin density around the single Mn dopant" />
+      </figure>
+
+      <figure class="inline-figure">
+        <img src="/assets/projects/gase-magnetization-1mn.png" alt="Where the magnetization sits for the single Mn dopant" />
+      </figure>
 
       <figure class="inline-figure">
         <img src="/assets/projects/gase-bands-2mn-fm.png" alt="Spin-resolved band structure, two Mn, ferromagnetic ordering" />
@@ -81,11 +100,72 @@
       </figure>
     </section>
 
-    <section class="project-section">
-      <h2>Full Presentation</h2>
-      <p class="placeholder">[Add: the full presentation as a PDF once it's finished.]</p>
-    </section>
   </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.slide-viewer').forEach(function (v) {
+        var tpl = v.dataset.slides;
+        var count = +v.dataset.count || 0;
+        if (!count) return;
+
+        var stage = v.querySelector('.slide-stage');
+        var img = v.querySelector('.slide-stage img');
+        var counter = v.querySelector('.slide-counter');
+        var i = 0, seen = {};
+
+        function url(n) { return tpl.replace('{n}', n); }
+
+        // warm a slide in the browser cache, once each
+        function prefetch(n) {
+          if (n < 1 || n > count || seen[n]) return;
+          seen[n] = true;
+          new Image().src = url(n);
+        }
+
+        function show(k) {
+          i = (k + count) % count;
+          var n = i + 1;
+          seen[n] = true;
+          img.src = url(n);
+          counter.textContent = n + ' / ' + count;
+          // only the neighbours, so paging feels instant without pulling the whole deck
+          prefetch(n + 1);
+          prefetch(n - 1);
+        }
+
+        img.addEventListener('load', function () { v.classList.add('is-ready'); }, { once: true });
+        show(0);
+
+        v.querySelector('.slide-prev').addEventListener('click', function () { show(i - 1); });
+        v.querySelector('.slide-next').addEventListener('click', function () { show(i + 1); });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') show(i - 1);
+          if (e.key === 'ArrowRight') show(i + 1);
+        });
+
+        var x0 = null;
+        stage.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
+        stage.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+          x0 = null;
+        }, { passive: true });
+
+        // click-drag for mouse users
+        var mx = null;
+        stage.addEventListener('mousedown', function (e) { mx = e.clientX; });
+        window.addEventListener('mouseup', function (e) {
+          if (mx === null) return;
+          var dx = e.clientX - mx;
+          if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+          mx = null;
+        });
+      });
+    })();
+  </script>
 </body>
 
 </html>
