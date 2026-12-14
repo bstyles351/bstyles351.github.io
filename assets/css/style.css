@@ -686,6 +686,7 @@ small {
 .project-page a.learn-more {
   color: #fff;
   background-color: #546e7a;
+  text-decoration: none;
   font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
